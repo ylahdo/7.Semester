@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übungsseite VE 07</title>
+</head>
+<body style="font-family:sans-serif;margin:16px">
+<h1>Übungsseite VE 07</h1>
+<p>Diese Seite liegt auf Ihrem Rechner, nicht auf dem Server von CampusPay.</p>
+<p>Sitzungstoken: <b id="token">(keine Brücke gefunden)</b></p>
+<p>Kontonummer: <b id="number"></b></p>
+<script>
+// Das Objekt CampusPay stellt die App über addJavascriptInterface bereit.
+if (window.CampusPay) {
+  document.getElementById("token").textContent = CampusPay.getAuthToken();
+  document.getElementById("number").textContent = CampusPay.getAccountNumber();
+}
+</script>
+</body>
+</html>
